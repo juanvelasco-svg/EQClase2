@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Elementos de Química | Clase 2</title>
+    <style>
+        /* ===== VARIABLES Y RESET (COLORES ORIGINALES INTACTOS) ===== */
+        :root {
+            --eq-gold: #E8B800;      /* Dorado más vivo */
+            --eq-dark: #0B2A3A;       /* Azul marino profundo */
+            --eq-blue: #1A4A5A;       /* Azul verdoso */
+            --eq-light: #2A6A7A;      /* Azul más claro para fondos */
+            --accent: #E94560;        /* Rojo acento */
+            --text: #1e3c4a;          /* Color de texto oscuro con tono azulado */
+            --white: #ffffff;
+            --sand: #f4e9c1;          /* Arena para detalles */
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e8f0f2 0%, #c8d8dc 100%);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, var(--eq-dark) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 20px var(--shadow);
+            border-bottom: 5px solid var(--eq-gold);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        .logo-EQ {
+            width: 180px;
+            height: auto;
+            background: var(--white);
+            border-radius: 50%;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.2rem;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+            color: var(--eq-gold);
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        /* ===== NAV ===== */
+        .nav-container {
+            background: var(--eq-dark);
+            padding: 0.8rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .nav-btn {
+            background: var(--white);
+            color: var(--eq-dark);
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+            font-size: 0.95rem;
+        }
+        .nav-btn:hover,
+        .nav-btn.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* ===== CONTENEDOR ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 24px var(--shadow);
+            border-left: 6px solid var(--eq-gold);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+        }
+
+        h2 {
+            color: var(--eq-blue);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 3px solid var(--eq-gold);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 2rem;
+        }
+        h3 {
+            color: var(--eq-light);
+            margin: 1.5rem 0 1rem;
+            font-size: 1.5rem;
+        }
+        h4 {
+            color: var(--eq-blue);
+            margin: 1.2rem 0 0.6rem;
+            font-size: 1.15rem;
+        }
+
+        /* ===== CAJAS DE INFORMACIÓN ===== */
+        .info-box {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-left: 5px solid #2196f3;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .tip-box {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffe69c 100%);
+            border-left: 5px solid #ffc107;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .bio-box {
+            background: linear-gradient(135deg, #d1ecf1 0%, #a8dadc 100%);
+            border-left: 5px solid #17a2b8;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .pharma-box {
+            background: linear-gradient(135deg, #f8d7da 0%, #f1aeb5 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            border-left: 5px solid #28a745;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin: 1.5rem 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--white);
+            min-width: 500px;
+        }
+        th {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: var(--white);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 0.9rem 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover td {
+            background: #f8fff0;
+        }
+
+        /* ===== PESTAÑAS ===== */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .tab {
+            background: var(--sand);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            color: var(--eq-dark);
+        }
+        .tab.active {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        /* ===== CALCULADORAS ===== */
+        .calculator {
+            background: linear-gradient(135deg, #fff9f5 0%, #fff0e8 100%);
+            border: 3px solid var(--eq-gold);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .calc-title {
+            color: var(--eq-blue);
+            font-size: 1.6rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        .calc-input-group {
+            margin: 1rem 0;
+        }
+        .calc-input-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+        .calc-input-group input,
+        .calc-input-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--sand);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .calc-input-group input:focus,
+        .calc-input-group select:focus {
+            outline: none;
+            border-color: var(--eq-gold);
+        }
+        .calc-button {
+            background: var(--eq-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px var(--shadow);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .calc-button:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateY(-2px);
+        }
+        .calc-result {
+            background: var(--white);
+            border-left: 5px solid var(--accent);
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            display: none;
+        }
+        .calc-result.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ===== FLASHCARDS ===== */
+        .fc-stats {
+            display: flex;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 1rem 0;
+        }
+        .fc-stat {
+            padding: 0.6rem 1.2rem;
+            border-radius: 20px;
+            font-weight: 700;
+            color: #fff;
+            font-size: 0.95rem;
+        }
+        .fc-stat.good { background: #28a745; }
+        .fc-stat.bad { background: #dc3545; }
+        .fc-stat.pending { background: #6c757d; }
+        .fc-stat.total { background: var(--eq-light); }
+        .fc-progress {
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+            max-width: 720px;
+            margin: 0 auto 1.5rem;
+        }
+        .fc-progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--eq-gold), var(--accent));
+            transition: width 0.4s;
+        }
+        .flashcard-scene {
+            perspective: 1400px;
+            max-width: 720px;
+            height: 320px;
+            margin: 0 auto 1.5rem;
+        }
+        .flashcard {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            cursor: pointer;
+        }
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .fc-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            border-radius: 16px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: auto;
+            box-shadow: 0 8px 24px var(--shadow);
+            font-size: 1.15rem;
+        }
+        .fc-front {
+            background: linear-gradient(135deg, var(--eq-blue), var(--eq-light));
+            color: #fff;
+            border: 3px solid var(--eq-gold);
+        }
+        .fc-back {
+            background: linear-gradient(135deg, #fff9e6, var(--sand));
+            color: var(--text);
+            border: 3px solid var(--eq-gold);
+            transform: rotateY(180deg);
+        }
+        .fc-label {
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 1rem;
+        }
+        .fc-hint {
+            margin-top: 1rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-style: italic;
+        }
+        .fc-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .fc-btn {
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 30px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff;
+        }
+        .fc-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+        .fc-btn.good { background: #28a745; }
+        .fc-btn.bad { background: #dc3545; }
+        .fc-btn:not(:disabled):hover { transform: translateY(-3px); }
+        .fc-link {
+            background: none;
+            border: none;
+            color: #6c757d;
+            text-decoration: underline;
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+
+        /* ===== MAPA CONCEPTUAL ===== */
+        .map-container { overflow-x: auto; padding: 1rem 0; }
+        .map-tree, .map-tree ul { list-style: none; }
+        .map-tree ul {
+            display: none;
+            padding-left: 1.6rem;
+            margin-top: 0.6rem;
+            border-left: 3px solid var(--eq-gold);
+        }
+        .map-tree li.open>ul { display: block; animation: fadeIn 0.4s ease; }
+        .map-tree li { margin: 0.4rem 0; }
+        .map-node {
+            display: inline-block;
+            background: var(--eq-blue);
+            color: #fff;
+            padding: 0.6rem 1.1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .map-node:hover {
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            transform: translateX(4px);
+        }
+        .map-node.root { background: var(--accent); font-size: 1.15rem; }
+        .map-node.branch { background: var(--eq-light); }
+        .map-leaf {
+            display: inline-block;
+            background: var(--sand);
+            color: var(--text);
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            border: 2px solid var(--eq-gold);
+        }
+        li.has-children>.map-node::before { content: '▶ '; font-size: 0.8em; }
+        li.has-children.open>.map-node::before { content: '▼ '; font-size: 0.8em; }
+
+        /* ===== GLOSARIO ===== */
+        .glossary-term {
+            background: var(--white);
+            border: 2px solid var(--eq-gold);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.8rem 0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .glossary-term:hover {
+            background: #fff9e6;
+            transform: translateX(5px);
+        }
+        .glossary-definition {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--eq-gold);
+        }
+        .glossary-definition.show { display: block; animation: fadeIn 0.3s ease; }
+
+        /* ===== ERRORES ===== */
+        .error-card {
+            background: linear-gradient(135deg, #ffe6e6 0%, #ffb3b3 100%);
+            border-left: 5px solid #dc3545;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .error-title { color: #dc3545; font-weight: 700; margin-bottom: 0.5rem; }
+        .correction {
+            background: #d4edda;
+            border-left: 3px solid #28a745;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* ===== FUENTES MULTIMEDIA ===== */
+        .pdf-viewer-container {
+            width: 100%;
+            height: 600px;
+            border: 3px solid var(--eq-gold);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+            background: #f0f4f5;
+        }
+        .pdf-viewer-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .media-card {
+            background: linear-gradient(135deg, #f8fcfd 0%, #e9f2f5 100%);
+            border: 2px solid var(--eq-light);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .media-tag {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--eq-blue);
+            color: var(--white);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.7rem;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== QUIZ INTERACTIVO ORIENTADO ===== */
+        .quiz-container {
+            background: linear-gradient(135deg, var(--eq-blue) 0%, var(--eq-light) 100%);
+            color: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        .quiz-question {
+            font-size: 1.35rem;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        .quiz-badge {
+            display: inline-block;
+            background: var(--eq-gold);
+            color: var(--eq-dark);
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 15px;
+            margin-bottom: 0.8rem;
+        }
+        .quiz-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+        }
+        .quiz-option {
+            background: var(--white);
+            color: var(--text);
+            border: 3px solid transparent;
+            padding: 1rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            text-align: left;
+            font-size: 1rem;
+        }
+        .quiz-option:hover:not(:disabled) {
+            border-color: var(--eq-gold);
+            transform: translateY(-3px);
+        }
+        .quiz-option.selected-ok {
+            background: #4caf50;
+            color: white;
+            border-color: #2e7d32;
+        }
+        .quiz-option.selected-try {
+            background: #f44336;
+            color: white;
+            border-color: #c62828;
+        }
+        .quiz-option:disabled {
+            cursor: not-allowed;
+            opacity: 0.75;
+        }
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1.2rem;
+            border-radius: 10px;
+            display: none;
+            color: var(--text);
+            line-height: 1.5;
+        }
+        .quiz-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+            align-items: center;
+        }
+        .quiz-secondary-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: var(--white);
+            border: 2px solid var(--white);
+            padding: 0.7rem 1.4rem;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .quiz-secondary-btn:hover {
+            background: var(--eq-gold);
+            border-color: var(--eq-gold);
+            color: var(--eq-dark);
+        }
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .quiz-progress span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--eq-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--eq-gold);
+        }
+
+        /* ===== IMÁGENES Y LISTAS ===== */
+        .img-container {
+            text-align: center;
+            margin: 1.8rem 0;
+        }
+        .img-container img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow);
+        }
+        .img-caption {
+            font-size: 0.9rem;
+            color: var(--eq-light);
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+        .card ul, .info-box ul, .bio-box ul, .pharma-box ul {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+        .card li, .info-box li {
+            margin-bottom: 0.6rem;
+            line-height: 1.6;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.5rem; }
+            h3 { font-size: 1.2rem; }
+            .logo-EQ { width: 150px; }
+            .container { padding: 1rem; }
+            .card { padding: 1.5rem; }
+            .nav-btn { padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+            .quiz-options { grid-template-columns: 1fr; }
+            .pdf-viewer-container { height: 420px; }
+            .tabs {
+                flex-wrap: nowrap;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.5rem;
+            }
+            .tab { flex-shrink: 0; padding: 0.6rem 1rem; font-size: 0.9rem; }
+            .flashcard-scene { height: 360px; }
+            .fc-face { font-size: 1rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="assets/img/Logo-EQ.png" alt="Logo EQ" class="logo-EQ" />
+            <div>
+                <h1>Elementos de Química</h1>
+                <p class="subtitle">Comprender la materia - Cuidar la vida</p>
+                <p class="subtitle">Clase 2: Configuración Electrónica y Tabla Periódica</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav-container">
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showSection('inicio',this)">🏠 Inicio</button>
+            <button class="nav-btn" onclick="showSection('conceptos',this)">📚 Conceptos</button>
+            <button class="nav-btn" onclick="showSection('mapa',this)">🗺️ Mapa</button>
+            <button class="nav-btn" onclick="showSection('flashcards',this)">🃏 Flashcards</button>
+            <button class="nav-btn" onclick="showSection('herramientas',this)">🧮 Herramientas</button>
+            <button class="nav-btn" onclick="showSection('aplicaciones',this)">🏥 Aplicaciones</button>
+            <button class="nav-btn" onclick="showSection('mnemotecnias',this)">🧠 Nemotecnias</button>
+            <button class="nav-btn" onclick="showSection('glosario',this)">📖 Glosario</button>
+            <button class="nav-btn" onclick="showSection('errores',this)">⚠️ Errores</button>
+            <button class="nav-btn" onclick="showSection('fuentes',this)">🎧 Fuentes</button>
+            <button class="nav-btn" onclick="showSection('bibliografia',this)">📚 Bibliografía</button>
+            <button class="nav-btn" onclick="showSection('quiz',this)">🎯 Quiz</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- ==================== INICIO ==================== -->
+        <section id="inicio" class="section active">
+            <div class="card">
+                <h2>🎯 Resultados de Aprendizaje · Clase 2</h2>
+                <div class="info-box">
+                    <ul style="font-size:1.1rem; line-height:2;">
+                        <li>✓ Escribir configuraciones electrónicas desarrolladas y abreviadas (kernel) para átomos neutros e iones</li>
+                        <li>✓ Aplicar los principios de Aufbau, máxima multiplicidad de Hund y exclusión de Pauli</li>
+                        <li>✓ Ubicar los elementos en la tabla periódica según su grupo, familia y periodo</li>
+                        <li>✓ Explicar la relación entre configuración electrónica y organización de la tabla periódica</li>
+                        <li>✓ Explicar las propiedades periódicas (RA, RI, EI, CM, CNM, EN) usando la carga nuclear efectiva (Z<sub>ef</sub>)</li>
+                    </ul>
+                </div>
+                <h3>🩺 Relevancia para las Ciencias de la Salud</h3>
+                <div class="bio-box">
+                    <strong>¿Por qué importa la configuración electrónica y las propiedades periódicas en salud?</strong><br>
+                    El comportamiento químico de los bioelementos y los fármacos depende directamente de sus electrones de valencia y tamaño:
+                    <ul style="margin-top:0.8rem;">
+                        <li><strong>Ion ferroso (Fe²⁺):</strong> presente en la hemoglobina, participa directamente en el transporte de oxígeno.</li>
+                        <li><strong>Ion manganeso (Mn²⁺):</strong> nutriente esencial para el metabolismo de colesterol, carbohidratos y proteínas.</li>
+                        <li><strong>Ion yoduro (I⁻):</strong> en dosis adecuadas actúa como expectorante y es clave para la función tiroidea.</li>
+                        <li><strong>Electronegatividad (O, N, F):</strong> explica la polaridad del agua y los puentes de hidrógeno en proteínas y ADN.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CONCEPTOS (CLASE 2 COMPLETA) ==================== -->
+        <section id="conceptos" class="section">
+            <div class="card">
+                <h2>📚 Conceptos Fundamentales · Clase 2</h2>
+                <div id="conceptos-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('conceptos-tabs','sub-config',this)">⚛️ Configuración Electrónica</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-tabla',this)">📋 Tabla Periódica y Ubicación</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-zef',this)">🧲 Carga Nuclear Efectiva</button>
+                        <button class="tab" onclick="showTab('conceptos-tabs','sub-propiedades',this)">📈 Propiedades Periódicas</button>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 1: CONFIGURACIÓN ELECTRÓNICA ==================== -->
+                    <div id="sub-config" class="tab-content active">
+                        <h3>1. ¿Qué es la Configuración Electrónica?</h3>
+                        <div class="info-box">
+                            Es la <strong>distribución de los electrones</strong> en los diferentes orbitales de un átomo, en sus capas principales y subcapas. Se basa en tres principios fundamentales: <strong>Aufbau</strong>, <strong>Hund</strong> y <strong>Pauli</strong>.
+                        </div>
+
+                        <h3>2. Los 3 Principios de Distribución</h3>
+                        <ul>
+                            <li><strong>Principio de construcción progresiva (Aufbau):</strong> los electrones ocupan primero los orbitales de <strong>más baja energía</strong> y progresivamente los de mayor energía solo cuando los anteriores están llenos. Se representa mediante la <strong>regla del serrucho</strong> (diagrama de diagonales).</li>
+                            <li><strong>Principio de máxima multiplicidad de Hund:</strong> un átomo es más estable (tiene menor energía) cuando en los orbitales de un mismo subnivel los electrones se encuentran <strong>desapareados [↑]</strong> con espines paralelos, antes de aparearse [↑↓]. Por repulsión eléctrica, se separan tanto como sea posible.</li>
+                            <li><strong>Principio de exclusión de Pauli:</strong> no puede haber dentro de un mismo átomo dos electrones con los <strong>mismos cuatro números cuánticos</strong>. Por ello, en cada orbital caben máximo <strong>2 electrones</strong> con espines opuestos (s).</li>
+                        </ul>
+
+                        <div class="img-container">
+                            <img src="assets/img/regla-serrucho.png" alt="Regla del serrucho o diagrama de Aufbau" class="molecule-img">
+                            <p class="img-caption">Regla del serrucho: orden creciente de llenado de orbitales atómicos.</p>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/hund-pauli.png" alt="Ejemplos correctos e incorrectos de Hund y Pauli" class="molecule-img">
+                            <p class="img-caption">Aplicación correcta e incorrecta de la regla de Hund (izquierda) y principio de Pauli (derecha).</p>
+                        </div>
+
+                        <h3>3. Configuración Desarrollada vs. Abreviada (Kernel)</h3>
+                        <p>Para simplificar configuraciones largas, se utiliza el <strong>kernel</strong>: se coloca entre corchetes el gas noble anterior y luego el resto de la configuración.</p>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Gas noble (Kernel)</th><th>Número atómico (Z)</th><th>Configuración que representa</th></tr>
+                                <tr><td><strong>[₂He]</strong></td><td>2</td><td>1s²</td></tr>
+                                <tr><td><strong>[₁₀Ne]</strong></td><td>10</td><td>[He] 2s² 2p⁶</td></tr>
+                                <tr><td><strong>[₁₈Ar]</strong></td><td>18</td><td>[Ne] 3s² 3p⁶</td></tr>
+                                <tr><td><strong>[₃₆Kr]</strong></td><td>36</td><td>[Ar] 4s² 3d¹⁰ 4p⁶</td></tr>
+                                <tr><td><strong>[₅₄Xe]</strong></td><td>54</td><td>[Kr] 5s² 4d¹⁰ 5p⁶</td></tr>
+                                <tr><td><strong>[₈₆Rn]</strong></td><td>86</td><td>[Xe] 6s² 4f¹⁴ 5d¹⁰ 6p⁶</td></tr>
+                            </table>
+                        </div>
+
+                        <div class="problem-box">
+                            <strong>Ejemplos resueltos de clase:</strong><br>
+                            • <strong>Potasio (₁₉K):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s¹ &nbsp;|&nbsp; Kernel: <strong>[₁₈Ar] 4s¹</strong><br>
+                            • <strong>Cobalto (₂₇Co):</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁷ &nbsp;|&nbsp; Kernel: <strong>[₁₈Ar] 4s² 3d⁷</strong><br>
+                            • <strong>Yodo (₅₃I):</strong> [₃₆Kr] 5s² 4d¹⁰ 5p⁵<br>
+                            • <strong>Bismuto (₈₃Bi):</strong> [₅₄Xe] 6s² 4f¹⁴ 5d¹⁰ 6p³
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 2: TABLA PERIÓDICA Y UBICACIÓN ==================== -->
+                    <div id="sub-tabla" class="tab-content">
+                        <h3>1. Tabla Periódica Moderna (Henry Moseley, 1913)</h3>
+                        <div class="info-box">
+                            Las propiedades de los elementos químicos son una función periódica de su <strong>número atómico (Z)</strong>, es decir, varían sistemáticamente con su carga nuclear. La tabla vigente aprobada por la IUPAC (diciembre 2018) reconoce oficialmente <strong>118 elementos</strong>.
+                        </div>
+
+                        <h3>2. Periodos y Grupos</h3>
+                        <ul>
+                            <li><strong>Periodos (7 filas horizontales):</strong> indican el <strong>número cuántico principal (n)</strong>, es decir, el último nivel de energía ocupado por el electrón.
+                                <ul>
+                                    <li>Periodo 1: 2 elementos (ej. He)</li>
+                                    <li>Periodos 2 y 3: 8 elementos (ej. Ar)</li>
+                                    <li>Periodos 4 y 5: 18 elementos (ej. Xe)</li>
+                                    <li>Periodos 6 y 7: 32 elementos (incluyen los 2 bloques de 14 elementos abajo: lantánidos y actínidos)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Grupos o Familias (18 columnas verticales):</strong> todos los elementos de un mismo grupo tienen el <strong>mismo número de electrones en su última capa</strong>, por lo que presentan propiedades químicas muy similares.</li>
+                        </ul>
+
+                        <div class="img-container">
+                            <img src="assets/img/tabla-bloques-spdf.png" alt="Tabla periódica por bloques s, p, d y f" class="molecule-img">
+                            <p class="img-caption">Clasificación de elementos representativos (s, p), de transición (d) y de transición interna (f).</p>
+                        </div>
+
+                        <h3>3. Relación entre Configuración Electrónica, Bloques y Familias</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Bloque</th><th>Grupo (IUPAC)</th><th>Sistema Americano</th><th>Familia</th><th>Configuración externa</th></tr>
+                                <tr><td><strong>s</strong></td><td>1</td><td>IA</td><td>Alcalinos</td><td>ns¹</td></tr>
+                                <tr><td><strong>s</strong></td><td>2</td><td>IIA</td><td>Alcalino-térreos</td><td>ns²</td></tr>
+                                <tr><td><strong>p</strong></td><td>13</td><td>IIIA</td><td>Térreos</td><td>ns² np¹</td></tr>
+                                <tr><td><strong>p</strong></td><td>14</td><td>IVA</td><td>Carbonoideos</td><td>ns² np²</td></tr>
+                                <tr><td><strong>p</strong></td><td>15</td><td>VA</td><td>Nitrogenoideos</td><td>ns² np³</td></tr>
+                                <tr><td><strong>p</strong></td><td>16</td><td>VIA</td><td>Anfígenos (Calcógenos)</td><td>ns² np⁴</td></tr>
+                                <tr><td><strong>p</strong></td><td>17</td><td>VIIA</td><td>Halógenos</td><td>ns² np⁵</td></tr>
+                                <tr><td><strong>p</strong></td><td>18</td><td>VIIIA</td><td>Gases nobles</td><td>ns² np⁶</td></tr>
+                                <tr><td><strong>d</strong></td><td>3 a 12</td><td>IB a VIIIB</td><td>Elementos de transición</td><td>ns² (n−1)d¹⁻¹⁰</td></tr>
+                                <tr><td><strong>f</strong></td><td>3</td><td>IIIB</td><td>Transición interna (Lantánidos/Actínidos)</td><td>ns² (n−1)d⁰,¹ (n−2)f¹⁻¹⁴</td></tr>
+                            </table>
+                        </div>
+                        <div class="tip-box">
+                            <strong>Ejemplo de ubicación:</strong> Si un elemento termina en <strong>4p⁴</strong> → [Ar] 4s² 3d¹⁰ 4p⁴. Mayor nivel: <strong>n = 4 → Periodo 4</strong>. Electrones en el último nivel: 2 + 4 = <strong>6 → Grupo VIA o 16 (Anfígenos / Calcógenos)</strong>. Es el Selenio (Se).
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 3: CARGA NUCLEAR EFECTIVA ==================== -->
+                    <div id="sub-zef" class="tab-content">
+                        <h3>1. Fuerzas Internas en el Átomo</h3>
+                        <ul>
+                            <li><strong>Atracción:</strong> entre el núcleo (carga positiva) y los electrones (carga negativa).</li>
+                            <li><strong>Repulsión:</strong> entre un electrón y otro electrón (ambos de carga negativa).</li>
+                        </ul>
+
+                        <h3>2. Carga Nuclear Efectiva (Z<sub>ef</sub>) y Efecto Pantalla (σ)</h3>
+                        <div class="info-box">
+                            La <strong>carga nuclear efectiva (Z<sub>ef</sub>)</strong> es la fuerza neta con la que el núcleo (+) atrae a los electrones de la capa de valencia. Depende de la carga nuclear total (Z) menos el <strong>efecto pantalla o apantallamiento (σ)</strong> ejercido por los electrones internos:<br><br>
+                            <div style="text-align:center; font-size:1.3rem; font-weight:700;">Z<sub>ef</sub> = Z − σ</div>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/carga-nuclear-apantallamiento.png" alt="Diagrama de atracción nuclear y efecto pantalla" class="molecule-img">
+                            <p class="img-caption">Los electrones internos actúan como una pantalla que suaviza la atracción del núcleo sobre los electrones externos.</p>
+                        </div>
+
+                        <div class="problem-box">
+                            <strong>Ejemplos resueltos de Z<sub>ef</sub>:</strong><br>
+                            • <strong>₁₂Mg:</strong> [Ne] 3s² → 10 e⁻ internos → Z<sub>ef</sub> = 12 − 10 = <strong>+2</strong><br>
+                            • <strong>₃₅Br:</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁵ → 28 e⁻ internos → Z<sub>ef</sub> = 35 − 28 = <strong>+7</strong><br>
+                            • <strong>₃₃As:</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p³ → 28 e⁻ internos → Z<sub>ef</sub> = 33 − 28 = <strong>+5</strong><br>
+                            • <strong>₂₅Mn:</strong> 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d⁵ → 23 e⁻ internos → Z<sub>ef</sub> = 25 − 23 = <strong>+2</strong>
+                        </div>
+                    </div>
+
+                    <!-- ==================== SUBPESTAÑA 4: PROPIEDADES PERIÓDICAS ==================== -->
+                    <div id="sub-propiedades" class="tab-content">
+                        <h3>1. Resumen de las 6 Propiedades Periódicas</h3>
+                        <div class="table-responsive">
+                            <table>
+                                <tr><th>Propiedad</th><th>Definición</th><th>En un periodo (→)</th><th>En un grupo (↓)</th></tr>
+                                <tr>
+                                    <td><strong>Radio Atómico (RA)</strong></td>
+                                    <td>Mitad de la distancia entre dos núcleos en contacto (<strong>RA = d / 2</strong>).</td>
+                                    <td>Disminuye (aumenta Z<sub>ef</sub>, mayor atracción).</td>
+                                    <td>Aumenta (se añaden nuevas capas o niveles).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Radio Iónico (RI)</strong></td>
+                                    <td>Radio de un átomo al perder o ganar electrones.</td>
+                                    <td colspan="2">Para un mismo elemento: <strong>Catión (+) &lt; Átomo neutro &lt; Anión (−)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Energía de Ionización (EI)</strong></td>
+                                    <td>Energía mínima para quitar un e⁻ de un átomo/ion en estado gaseoso. <strong>EI₃ &gt; EI₂ &gt; EI₁</strong>.</td>
+                                    <td>Aumenta (átomos más pequeños retienen más sus e⁻).</td>
+                                    <td>Disminuye (e⁻ más lejos y más apantallados).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Carácter Metálico (CM)</strong></td>
+                                    <td>Tendencia de un átomo a <strong>perder e⁻ (oxidación)</strong>.</td>
+                                    <td>Disminuye.</td>
+                                    <td>Aumenta.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Carácter No Metálico (CNM)</strong></td>
+                                    <td>Tendencia de un átomo a <strong>ganar e⁻ (reducción)</strong>.</td>
+                                    <td>Aumenta.</td>
+                                    <td>Disminuye.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Electronegatividad (EN)</strong></td>
+                                    <td>Capacidad para atraer el par de e⁻ compartidos en un enlace (sin unidades). El más alto es el <strong>Flúor (F = 4,0)</strong>.</td>
+                                    <td>Aumenta.</td>
+                                    <td>Disminuye.</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="img-container">
+                            <img src="assets/img/radio-ionico.png" alt="Comparación entre radio de catión, átomo neutro y anión" class="molecule-img">
+                            <p class="img-caption">Al perder electrones (Li → Li⁺), aumenta la Z<sub>ef</sub> y el radio disminuye. Al ganarlos (F → F⁻), aumenta la repulsión y el radio crece.</p>
+                        </div>
+                        <div class="img-container">
+                            <img src="assets/img/tendencias-periodicas.png" alt="Tendencias generales de las propiedades periódicas" class="molecule-img">
+                            <p class="img-caption">Esquema general de aumento de propiedades periódicas en la tabla.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MAPA CONCEPTUAL ==================== -->
+        <section id="mapa" class="section">
+            <div class="card">
+                <h2>🗺️ Mapa Conceptual Interactivo · Clase 2</h2>
+                <p style="margin-bottom:1rem;">Haz <strong>clic</strong> en cada nodo para desplegar u ocultar sus ramas.</p>
+                <div class="map-container">
+                    <ul class="map-tree">
+                        <li class="has-children open">
+                            <div class="map-node root" onclick="toggleMap(this)">⚛️ Elementos y Tabla Periódica</div>
+                            <ul>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🧩 Configuración Electrónica</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Principio de Aufbau (regla del serrucho)</span></li>
+                                        <li><span class="map-leaf">Regla de Hund (máxima multiplicidad)</span></li>
+                                        <li><span class="map-leaf">Principio de exclusión de Pauli</span></li>
+                                        <li><span class="map-leaf">Notación desarrollada y Kernel (gases nobles)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">📋 Tabla Periódica Moderna</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Ley periódica de Moseley (orden según Z)</span></li>
+                                        <li><span class="map-leaf">7 Periodos (nivel n) | 18 Grupos (e⁻ de valencia)</span></li>
+                                        <li><span class="map-leaf">Bloques s, p (representativos), d (transición), f (interna)</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">🧲 Carga Nuclear Efectiva</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Z<sub>ef</sub> = Z − σ</span></li>
+                                        <li><span class="map-leaf">Efecto pantalla de electrones internos</span></li>
+                                    </ul>
+                                </li>
+                                <li class="has-children">
+                                    <div class="map-node branch" onclick="toggleMap(this)">📈 Propiedades Periódicas</div>
+                                    <ul>
+                                        <li><span class="map-leaf">Radio atómico (RA) y Radio iónico (RI⁺ &lt; R &lt; RI⁻)</span></li>
+                                        <li><span class="map-leaf">Energía de ionización (EI₃ &gt; EI₂ &gt; EI₁)</span></li>
+                                        <li><span class="map-leaf">Carácter metálico y no metálico</span></li>
+                                        <li><span class="map-leaf">Electronegatividad (máxima en F = 4,0)</span></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FLASHCARDS ==================== -->
+        <section id="flashcards" class="section">
+            <div class="card">
+                <h2>🃏 Flashcards de Estudio · Clase 2</h2>
+                <p>Haz <strong>clic</strong> en la tarjeta para voltearla y ver la respuesta. Luego califícate con honestidad.</p>
+
+                <div class="fc-stats">
+                    <span class="fc-stat good">✅ Buenas: <span id="fc-good">0</span></span>
+                    <span class="fc-stat bad">❌ Malas: <span id="fc-bad">0</span></span>
+                    <span class="fc-stat pending">⏳ Pendientes: <span id="fc-left">0</span></span>
+                    <span class="fc-stat total">📈 Historial: <span id="fc-hist">0 ✓ / 0 ✗</span></span>
+                </div>
+                <div class="fc-progress"><div class="fc-progress-bar" id="fc-bar"></div></div>
+
+                <div class="flashcard-scene" id="fc-scene">
+                    <div class="flashcard" id="fc-card" onclick="flipCard()">
+                        <div class="fc-face fc-front">
+                            <div class="fc-label">PREGUNTA</div>
+                            <div id="fc-question"></div>
+                            <span class="fc-hint">Clic para voltear ✨</span>
+                        </div>
+                        <div class="fc-face fc-back">
+                            <div class="fc-label">RESPUESTA</div>
+                            <div id="fc-answer"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fc-controls" id="fc-controls">
+                    <button class="fc-btn good" id="btn-fc-good" onclick="gradeCard(true)" disabled>✅ La sabía</button>
+                    <button class="fc-btn bad" id="btn-fc-bad" onclick="gradeCard(false)" disabled>❌ No la sabía</button>
+                </div>
+
+                <div id="fc-summary" class="calc-result" style="max-width:720px;margin:1rem auto;"></div>
+                <div style="text-align:center;">
+                    <button class="calc-button" onclick="resetFlashcards()">🔄 Reiniciar Flashcards</button><br>
+                    <button class="fc-link" onclick="borrarHistorial()">Borrar historial acumulado</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== HERRAMIENTAS ==================== -->
+        <section id="herramientas" class="section">
+            <div class="card">
+                <h2>🧮 Herramientas Interactivas · Clase 2</h2>
+                <div id="herramientas-tabs" class="tab-group">
+                    <div class="tabs">
+                        <button class="tab active" onclick="showTab('herramientas-tabs','calc-ce',this)">⚛️ Config. Electrónica</button>
+                        <button class="tab" onclick="showTab('herramientas-tabs','calc-zef',this)">🧲 Calculadora Z<sub>ef</sub></button>
+                    </div>
+
+                    <div id="calc-ce" class="tab-content active">
+                        <div class="calculator">
+                            <div class="calc-title">⚛️ Generador de Configuración Electrónica y Ubicación</div>
+                            <div class="calc-input-group">
+                                <label>Ingresa el número atómico (Z) del átomo neutro (1 a 86):</label>
+                                <input type="number" id="z-ce" min="1" max="86" placeholder="ej. 27" />
+                            </div>
+                            <button class="calc-button" onclick="generarCE()">Calcular configuración</button>
+                            <div id="resultado-ce" class="calc-result"></div>
+                        </div>
+                    </div>
+
+                    <div id="calc-zef" class="tab-content">
+                        <div class="calculator">
+                            <div class="calc-title">🧲 Calculadora de Carga Nuclear Efectiva (Z<sub>ef</sub>)</div>
+                            <div class="calc-input-group">
+                                <label>Número atómico (Z):</label>
+                                <input type="number" id="z-val" min="1" max="118" placeholder="ej. 35" />
+                            </div>
+                            <div class="calc-input-group">
+                                <label>Electrones internos que apantallan (σ):</label>
+                                <input type="number" id="sigma-val" min="0" max="118" placeholder="ej. 28" />
+                            </div>
+                            <button class="calc-button" onclick="calcularZef()">Calcular Z<sub>ef</sub></button>
+                            <div id="resultado-zef" class="calc-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== APLICACIONES ==================== -->
+        <section id="aplicaciones" class="section">
+            <div class="card">
+                <h2>🏥 Aplicaciones en Ciencias de la Salud</h2>
+                <div class="bio-box">
+                    <ul>
+                        <li><strong>Ion manganeso (₂₅Mn²⁺):</strong> nutriente esencial que participa en el procesamiento del colesterol, carbohidratos y proteínas.</li>
+                        <li><strong>Ion hierro (₂₆Fe²⁺):</strong> ion ferroso presente en la hemoglobina, encargado del transporte de oxígeno en la sangre.</li>
+                        <li><strong>Ion yoduro (₅₃I⁻):</strong> en dosis adecuadas actúa como expectorante y es indispensable para las hormonas tiroideas.</li>
+                        <li><strong>Galio (₃₁Ga):</strong> metal blando con bajo punto de fusión y alto punto de ebullición, útil en termómetros de alta temperatura.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== MNEMOTECNIAS ==================== -->
+        <section id="mnemotecnias" class="section">
+            <div class="card">
+                <h2>🧠 Nemotecnias de la Clase 2</h2>
+                <div class="info-box">
+                    <strong>Regla del serrucho (Aufbau):</strong><br>
+                    <em>"<strong>S</strong>i <strong>S</strong>oy <strong>P</strong>eruano <strong>S</strong>oy <strong>P</strong>eruano <strong>S</strong>oy <strong>D</strong>el <strong>P</strong>erú <strong>S</strong>oy <strong>D</strong>el <strong>P</strong>erú <strong>S</strong>oy <strong>F</strong>uturo <strong>D</strong>el <strong>P</strong>erú..."</em><br>
+                    (1s² · 2s² 2p⁶ · 3s² 3p⁶ · 4s² 3d¹⁰ 4p⁶ · 5s² 4d¹⁰ 5p⁶ · 6s² 4f¹⁴ 5d¹⁰ 6p⁶)
+                </div>
+                <div class="tip-box">
+                    <strong>Regla de Hund ("El autobús"):</strong><br>
+                    Los electrones son como pasajeros en un autobús: primero ocupan cada asiento vacío por separado (espines paralelos ↑ ↑ ↑) antes de sentarse acompañados (↑↓).
+                </div>
+                <div class="bio-box">
+                    <strong>Tendencias periódicas:</strong><br>
+                    • <strong>RA y CM</strong> crecen hacia abajo y a la izquierda (<strong>Fr</strong>ancisco es grande y metálico).<br>
+                    • <strong>EI, EN y CNM</strong> crecen hacia arriba y a la derecha (<strong>F</strong>lúor es el más electronegativo: 4,0).
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GLOSARIO ==================== -->
+        <section id="glosario" class="section">
+            <div class="card">
+                <h2>📖 Glosario Interactivo</h2>
+                <p style="margin-bottom:1.5rem;">Haz clic en cada término para ver su definición:</p>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Configuración electrónica</strong><div class="glossary-definition">Distribución de los electrones en los diferentes orbitales, capas y subcapas de un átomo.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Kernel</strong><div class="glossary-definition">Notación abreviada que representa los electrones internos usando el gas noble anterior entre corchetes.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Principio de Aufbau</strong><div class="glossary-definition">Los electrones ocupan primero los orbitales de menor energía antes de pasar a los de mayor energía.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Principio de Hund</strong><div class="glossary-definition">En orbitales de igual energía, los electrones se distribuyen desapareados con espines paralelos para máxima estabilidad.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Principio de Pauli</strong><div class="glossary-definition">No pueden existir dos electrones en un mismo átomo con los cuatro números cuánticos iguales.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Carga nuclear efectiva (Z<sub>ef</sub>)</strong><div class="glossary-definition">Fuerza neta de atracción que el núcleo ejerce sobre un electrón de valencia: Z<sub>ef</sub> = Z − σ.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Energía de ionización (EI)</strong><div class="glossary-definition">Mínima energía requerida para extraer un electrón de un átomo o ion en estado gaseoso.</div></div>
+                <div class="glossary-term" onclick="toggleDefinition(this)"><strong>Electronegatividad (EN)</strong><div class="glossary-definition">Capacidad de un átomo para atraer hacia sí el par de electrones que comparte en un enlace.</div></div>
+            </div>
+        </section>
+
+        <!-- ==================== ERRORES COMUNES ==================== -->
+        <section id="errores" class="section">
+            <div class="card">
+                <h2>⚠️ Errores Comunes de Estudiantes</h2>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 1: Ordenar la tabla periódica según la masa atómica</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Henry Moseley estableció que los elementos se ordenan según su <strong>número atómico (Z)</strong>.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 2: Creer que especies isoelectrónicas tienen igual radio iónico</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Por ejemplo, ₂₀Ca²⁺ y ₁₆S²⁻ tienen 18 e⁻, pero Ca²⁺ tiene mayor Z (más protones), por lo que su radio es mucho más pequeño.</div>
+                </div>
+                <div class="error-card">
+                    <div class="error-title">❌ Error 3: Aparear electrones en un subnivel p antes de llenar los otros orbitales vacíos</div>
+                    <div class="correction"><strong>✓ Corrección:</strong> Por el principio de Hund, primero se colocan desapareados con espines paralelos.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== FUENTES (CLASE 2) ==================== -->
+        <section id="fuentes" class="section">
+            <div class="card">
+                <h2>🎧 Fuentes y Material Multimedia · Clase 2</h2>
+                <p>Accede a la presentación oficial de la Clase 2 en PDF y a los recursos audiovisuales sugeridos para reforzar los conceptos y nemotecnias.</p>
+
+                <h3>📄 Presentación de la Clase 2 (PDF)</h3>
+                <div class="pdf-viewer-container">
+                    <iframe src="assets/fuentes/pdf/CLASE_02_2027-V.pdf" title="Clase 2 - Elementos y Tabla Periódica PDF">
+                        Tu navegador no soporta la visualización directa de PDFs.
+                    </iframe>
+                </div>
+                <div style="margin-bottom:2rem;">
+                    <a href="assets/fuentes/pdf/CLASE_02_2027-V.pdf" download class="calc-button">⬇️ Descargar PDF de la Clase 2</a>
+                    <a href="assets/fuentes/pdf/CLASE_02_2027-V.pdf" target="_blank" class="calc-button" style="background:var(--eq-light);">🔗 Abrir en pestaña nueva</a>
+                </div>
+
+                <h3>🎬 Videos de Refuerzo (Sugeridos para revisión)</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Video · Nemotecnia</span>
+                        <h4>Configuración electrónica y regla del serrucho</h4>
+                        <p style="font-size:0.9rem;">Refuerzo paso a paso de la regla del serrucho ("Si Soy Peruano...") y configuración kernel.</p>
+                        <a href="https://www.youtube.com/results?search_query=configuracion+electronica+regla+del+serrucho+nemotecnia" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">▶️ Buscar / Ver en YouTube</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Video · Propiedades Periódicas</span>
+                        <h4>Trucos para recordar Radio Atómico, EI y Electronegatividad</h4>
+                        <p style="font-size:0.9rem;">Explicación visual de cómo varían las propiedades en periodos y grupos usando la carga nuclear efectiva.</p>
+                        <a href="https://www.youtube.com/results?search_query=propiedades+periodicas+carga+nuclear+efectiva+truco" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">▶️ Buscar / Ver en YouTube</a>
+                    </div>
+                </div>
+
+                <h3>🎙️ Podcasts y Audios (Sugeridos para revisión)</h3>
+                <div class="media-grid">
+                    <div class="media-card">
+                        <span class="media-tag">Podcast · Historia y Ley Periódica</span>
+                        <h4>Henry Moseley y la Tabla Periódica moderna</h4>
+                        <p style="font-size:0.9rem;">Repaso auditivo de cómo se descubrió el ordenamiento según el número atómico (Z).</p>
+                        <a href="https://www.youtube.com/results?search_query=podcast+henry+moseley+tabla+periodica+moderna" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">🎧 Escuchar en YouTube</a>
+                    </div>
+                    <div class="media-card">
+                        <span class="media-tag">Podcast · Salud</span>
+                        <h4>Elementos químicos esenciales: Fe, Mn, I y Ca</h4>
+                        <p style="font-size:0.9rem;">Conexión entre las propiedades periódicas y la función biológica de los iones en el cuerpo humano.</p>
+                        <a href="https://www.youtube.com/results?search_query=elementos+quimicos+en+el+cuerpo+humano+podcast" target="_blank" class="calc-button" style="font-size:0.95rem; padding:0.6rem 1.2rem; margin-top:auto;">🎧 Escuchar en YouTube</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== BIBLIOGRAFÍA ==================== -->
+        <section id="bibliografia" class="section">
+            <div class="card">
+                <h2>📚 Bibliografía Universitaria</h2>
+                <div class="info-box"><strong>1. Chang, R., & Goldsby, K. A. (2017).</strong> <em>Química</em> (12ª ed.). McGraw-Hill.</div>
+                <div class="info-box"><strong>2. Brown, T. L., LeMay, H. E., Bursten, B. E., & Murphy, C. J. (2018).</strong> <em>Química: La Ciencia Central</em> (13ª ed.). Pearson.</div>
+                <div class="info-box"><strong>3. Petrucci, R. H., Herring, F. G., Madura, J. D., & Bissonnette, C. (2017).</strong> <em>Química General</em> (11ª ed.). Pearson.</div>
+                <h3>Recursos en Línea</h3>
+                <div class="bio-box">
+                    • <strong>Ptable (Tabla Periódica Interactiva):</strong> <a href="https://ptable.com" target="_blank" style="color:var(--eq-blue);">https://ptable.com</a><br>
+                    • <strong>IUPAC (Tabla Periódica Oficial 2018):</strong> <a href="https://iupac.org/what-we-do/periodic-table-of-elements/" target="_blank" style="color:var(--eq-blue);">iupac.org</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== QUIZ (52 PREGUNTAS EXCLUSIVAS CLASE 2) ==================== -->
+        <section id="quiz" class="section">
+            <div class="card">
+                <h2>🎯 Quiz de Autoevaluación Orientado · Clase 2</h2>
+                <div class="info-box">
+                    Cada vez que inicias una ronda se seleccionan <strong>10 preguntas al azar</strong> de una base de datos de <strong>52 preguntas exclusivas de la Clase 2</strong>. Si tienes dudas o te equivocas, el sistema te dará <strong>orientación y pistas</strong> para ayudarte a encontrar la respuesta correcta por ti mismo, sin revelártela directamente.
+                </div>
+                <div id="quiz-container"></div>
+                <div style="text-align:center;margin-top:1.5rem;">
+                    <button class="calc-button" onclick="cargarQuiz()">🔄 Nueva ronda de 10 preguntas</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p style="font-size:1.2rem;margin-bottom:0.5rem;">Elementos de Química</p>
+        <p>Comprender la materia - Cuidar la Vida</p>
+        <p style="margin-top:2rem;font-size:0.9rem;">© 2026 · Material educativo para estudiantes de ciencias de la salud · Repositorio EQClase2</p>
+    </footer>
+
+    <script>
+        // Respaldo de archivos en EQClase2
+        document.addEventListener('error', function (e) {
+            const el = e.target;
+            if (!el || el.tagName !== 'SOURCE') return;
+            const src = el.getAttribute('src') || '';
+            const fallbacks = {
+                'assets/fuentes/pdf/CLASE_02_2027-V.pdf': 'https://raw.githubusercontent.com/juanvelasco-svg/EQClase2/main/assets/fuentes/pdf/CLASE_02_2027-V.pdf'
+            };
+            if (fallbacks[src]) {
+                el.setAttribute('src', fallbacks[src]);
+                if (el.parentElement && el.parentElement.load) el.parentElement.load();
+            }
+        }, true);
+
+        function showSection(sectionId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            if (btn) btn.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showTab(groupId, tabId, btn) {
+            const group = document.getElementById(groupId);
+            group.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            group.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            if (btn) btn.classList.add('active');
+        }
+
+        function toggleMap(node) { node.parentElement.classList.toggle('open'); }
+
+        function toggleDefinition(el) {
+            const def = el.querySelector('.glossary-definition');
+            def.classList.toggle('show');
+            el.style.background = def.classList.contains('show') ? '#fff9e6' : 'var(--white)';
+        }
+
+        // ============================================================
+        //  FLASHCARDS CLASE 2
+        // ============================================================
+        const flashcards = [
+            { q: '¿Qué establece el principio de Aufbau?', a: 'Los electrones ocupan primero los orbitales de más baja energía antes de pasar a los de mayor energía (regla del serrucho).' },
+            { q: '¿Qué dice el principio de máxima multiplicidad de Hund?', a: 'Un átomo es más estable cuando en orbitales del mismo subnivel los electrones se ubican desapareados (espines paralelos) antes de aparearse.' },
+            { q: '¿Qué afirma el principio de exclusión de Pauli?', a: 'No puede haber dentro de un mismo átomo dos electrones con los mismos cuatro números cuánticos.' },
+            { q: '¿Qué es la configuración electrónica abreviada o kernel?', a: 'Es escribir entre corchetes el gas noble anterior y luego el resto de la configuración electrónica.' },
+            { q: '¿En qué se basa el orden de la tabla periódica moderna (Moseley, 1913)?', a: 'En el número atómico (Z) creciente.' },
+            { q: '¿Qué indica el periodo y qué indica el grupo?', a: 'Periodo: mayor nivel de energía (n). Grupo: cantidad de electrones de valencia (en la última capa).' },
+            { q: '¿Qué es la carga nuclear efectiva (Zef)?', a: 'Es la fuerza real con la que el núcleo (+) atrae a los electrones de valencia: Zef = Z − σ.' },
+            { q: '¿Cómo varía el radio atómico (RA)?', a: 'Aumenta hacia abajo (más niveles) y disminuye hacia la derecha (mayor Zef).' },
+            { q: '¿Cómo se comparan los radios de catión, átomo neutro y anión de un mismo elemento?', a: 'Catión (+) < Átomo neutro < Anión (−).' },
+            { q: '¿Cuál es el elemento más electronegativo de la tabla periódica?', a: 'El Flúor (F), con un valor de 4,0.' }
+        ];
+
+        let fcIndex = 0, fcFlipped = false, fcGood = 0, fcBad = 0, fcDone = false;
+
+        function fcUpdateStats() {
+            document.getElementById('fc-good').textContent = fcGood;
+            document.getElementById('fc-bad').textContent = fcBad;
+            document.getElementById('fc-left').textContent = Math.max(0, flashcards.length - fcIndex);
+            const tg = parseInt(localStorage.getItem('fc2TotalGood') || '0', 10);
+            const tb = parseInt(localStorage.getItem('fc2TotalBad') || '0', 10);
+            document.getElementById('fc-hist').textContent = tg + ' ✓ / ' + tb + ' ✗';
+            document.getElementById('fc-bar').style.width = (fcIndex / flashcards.length * 100) + '%';
+        }
+
+        function fcRenderCard() {
+            const card = document.getElementById('fc-card');
+            card.classList.remove('flipped');
+            fcFlipped = false;
+            document.getElementById('fc-question').textContent = flashcards[fcIndex].q;
+            document.getElementById('fc-answer').textContent = flashcards[fcIndex].a;
+            document.getElementById('btn-fc-good').disabled = true;
+            document.getElementById('btn-fc-bad').disabled = true;
+            fcUpdateStats();
+        }
+
+        function flipCard() {
+            if (fcDone) return;
+            const card = document.getElementById('fc-card');
+            card.classList.toggle('flipped');
+            fcFlipped = card.classList.contains('flipped');
+            document.getElementById('btn-fc-good').disabled = !fcFlipped;
+            document.getElementById('btn-fc-bad').disabled = !fcFlipped;
+        }
+
+        function gradeCard(wasGood) {
+            if (!fcFlipped || fcDone) return;
+            if (wasGood) {
+                fcGood++;
+                localStorage.setItem('fc2TotalGood', String(parseInt(localStorage.getItem('fc2TotalGood') || '0', 10) + 1));
+            } else {
+                fcBad++;
+                localStorage.setItem('fc2TotalBad', String(parseInt(localStorage.getItem('fc2TotalBad') || '0', 10) + 1));
+            }
+            fcIndex++;
+            if (fcIndex < flashcards.length) fcRenderCard();
+            else {
+                fcDone = true;
+                document.getElementById('fc-scene').style.display = 'none';
+                document.getElementById('fc-controls').style.display = 'none';
+                const pct = Math.round(fcGood / (fcGood + fcBad) * 100);
+                const sum = document.getElementById('fc-summary');
+                sum.innerHTML = `<strong>Resumen:</strong> ✅ ${fcGood} buenas | ❌ ${fcBad} malas (${pct}%)`;
+                sum.classList.add('show');
+                fcUpdateStats();
+            }
+        }
+
+        function resetFlashcards() {
+            fcIndex = 0; fcGood = 0; fcBad = 0; fcDone = false;
+            document.getElementById('fc-scene').style.display = 'block';
+            document.getElementById('fc-controls').style.display = 'flex';
+            document.getElementById('fc-summary').classList.remove('show');
+            fcRenderCard();
+        }
+
+        function borrarHistorial() {
+            localStorage.removeItem('fc2TotalGood');
+            localStorage.removeItem('fc2TotalBad');
+            fcUpdateStats();
+        }
+
+        // ============================================================
+        //  HERRAMIENTAS INTERACTIVAS
+        // ============================================================
+        function generarCE() {
+            let z = parseInt(document.getElementById('z-ce').value, 10);
+            const res = document.getElementById('resultado-ce');
+            if (isNaN(z) || z < 1 || z > 86) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Ingresa un número atómico Z entre 1 y 86.</span>';
+                res.classList.add('show'); return;
+            }
+            const orden = [['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6]];
+            let restante = z, partes = [], maxN = 1;
+            for (const [sub, cap] of orden) {
+                if (restante <= 0) break;
+                const usar = Math.min(restante, cap);
+                partes.push(`${sub}<sup>${usar}</sup>`);
+                const n = parseInt(sub[0], 10);
+                if (n > maxN) maxN = n;
+                restante -= usar;
+            }
+            let kernel = '';
+            if (z > 54) kernel = '[₅₄Xe]';
+            else if (z > 36) kernel = '[₃₆Kr]';
+            else if (z > 18) kernel = '[₁₈Ar]';
+            else if (z > 10) kernel = '[₁₀Ne]';
+            else if (z > 2) kernel = '[₂He]';
+
+            res.innerHTML = `<strong>Z = ${z}</strong><br>🔹 <strong>Desarrollada:</strong> ${partes.join(' ')}<br>🔸 <strong>Periodo estimado:</strong> ${maxN}<br>💡 <strong>Gas noble de referencia (kernel):</strong> ${kernel || 'Ninguno (Z ≤ 2)'}`;
+            res.classList.add('show');
+        }
+
+        function calcularZef() {
+            const z = parseFloat(document.getElementById('z-val').value);
+            const sigma = parseFloat(document.getElementById('sigma-val').value);
+            const res = document.getElementById('resultado-zef');
+            if (isNaN(z) || isNaN(sigma) || z < 1 || sigma < 0 || sigma > z) {
+                res.innerHTML = '<span style="color:#f44336;">⚠️ Verifica los valores ingresados (0 ≤ σ ≤ Z).</span>';
+                res.classList.add('show'); return;
+            }
+            res.innerHTML = `<strong>Resultado:</strong> Z<sub>ef</sub> = ${z} − ${sigma} = <strong>+${(z - sigma).toFixed(2)}</strong>`;
+            res.classList.add('show');
+        }
+
+        // ============================================================
+        //  BASE DE DATOS DE 52 PREGUNTAS (EXCLUSIVAS CLASE 2 - ORIENTADAS)
+        // ============================================================
+        const preguntasBase = [
+            // Configuración electrónica (1-15)
+            { tema:'Configuración Electrónica', pregunta:'¿Qué principio indica que los electrones ocupan primero los orbitales de más baja energía?', opciones:['Principio de Aufbau','Principio de Hund','Principio de Pauli','Ley de Moseley'], correcta:0, pista:'También es conocido como la "regla del serrucho".' },
+            { tema:'Configuración Electrónica', pregunta:'Según la regla de Hund, ¿qué distribución para 2p² es más estable?', opciones:['Dos electrones apareados en un solo orbital','Dos electrones desapareados con espines paralelos en orbitales distintos','Dos electrones con espines opuestos en orbitales distintos','No importa el orden'], correcta:1, pista:'Recuerda la analogía del autobús: los electrones se repelen y prefieren ocupar asientos vacíos primero.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Qué principio establece que en un orbital solo caben máximo dos electrones con espines opuestos?', opciones:['Aufbau','Hund','Exclusión de Pauli','Efecto pantalla'], correcta:2, pista:'Prohíbe que dos electrones de un mismo átomo tengan los cuatro números cuánticos iguales.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuál es la configuración electrónica abreviada (kernel) del potasio (₁₉K)?', opciones:['[₁₀Ne] 3s² 3p⁶ 4s¹','[₁₈Ar] 4s¹','[₁₈Ar] 3d¹','[₃₆Kr] 4s¹'], correcta:1, pista:'Busca el gas noble cuyo número atómico es inmediatamente menor a 19.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuál es la configuración kernel del cobalto (₂₇Co)?', opciones:['[₁₈Ar] 4s² 3d⁷','[₁₈Ar] 3d⁹','[₁₀Ne] 3s² 3p⁶ 4s² 3d⁷','[₃₆Kr] 4s² 3d⁷'], correcta:0, pista:'El Argón ya suma 18 electrones; faltan 9 por ubicar empezando por 4s².' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuál es la configuración kernel del yodo (₅₃I)?', opciones:['[₃₆Kr] 5s² 4d¹⁰ 5p⁵','[₅₄Xe] 5p⁵','[₁₈Ar] 5s² 4d¹⁰ 5p⁵','[₃₆Kr] 4d¹⁰ 5s² 5p³'], correcta:0, pista:'El Kriptón tiene 36 e⁻; suma los exponentes restantes hasta llegar a 53.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuál es la configuración kernel del bismuto (₈₃Bi)?', opciones:['[₅₄Xe] 6s² 4f¹⁴ 5d¹⁰ 6p³','[₅₄Xe] 6s² 5d¹⁰ 6p³','[₈₆Rn] 6p³','[₃₆Kr] 6s² 4f¹⁴ 5d¹⁰ 6p³'], correcta:0, pista:'El Xenón suma 54 e⁻; verifica que el subnivel 4f¹⁴ también esté incluido.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Qué gas noble se utiliza como kernel para escribir la configuración del galio (₃₁Ga)?', opciones:['[₂He]','[₁₀Ne]','[₁₈Ar]','[₃₆Kr]'], correcta:2, pista:'Debe ser el gas noble con mayor Z que sea menor a 31.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuántos electrones tiene el ion manganeso +2 (₂₅Mn²⁺)?', opciones:['25','27','23','20'], correcta:2, pista:'La carga +2 indica que el átomo neutro perdió 2 electrones.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuántos electrones tiene el ion ferroso (₂₆Fe²⁺), presente en la hemoglobina?', opciones:['24','26','28','22'], correcta:0, pista:'Resta la carga positiva al número atómico Z.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuál es la configuración electrónica del ion yoduro (₅₃I⁻)?', opciones:['[₃₆Kr] 5s² 4d¹⁰ 5p⁵','[₃₆Kr] 5s² 4d¹⁰ 5p⁶ (equivalente a [₅₄Xe])','[₅₄Xe] 6s¹','[₃₆Kr] 5s² 4d¹⁰ 5p⁴'], correcta:1, pista:'El anión I⁻ ha ganado 1 electrón respecto al átomo neutro (53 + 1 = 54).' },
+            { tema:'Configuración Electrónica', pregunta:'¿Qué subnivel se llena inmediatamente después del 3p en la regla del serrucho?', opciones:['3d','4s','4p','4f'], correcta:1, pista:'Sigue la diagonal después de 3p en el diagrama de Aufbau.' },
+            { tema:'Configuración Electrónica', pregunta:'¿Qué subnivel se llena inmediatamente después del 4s?', opciones:['4p','3d','5s','4f'], correcta:1, pista:'Revisa la regla del serrucho: antes de pasar a 4p se llena un subnivel de la capa 3.' },
+            { tema:'Configuración Electrónica', pregunta:'En el diagrama de orbitales de 2p², ¿por qué es incorrecto dibujar dos flechas hacia arriba en el mismo orbital?', opciones:['Viola el principio de Aufbau','Viola el principio de exclusión de Pauli y la regla de Hund','No existe el subnivel 2p','Supera el número cuántico principal'], correcta:1, pista:'En un mismo orbital no pueden coincidir dos electrones con el mismo espín (↑↑).' },
+            { tema:'Configuración Electrónica', pregunta:'¿Cuántos electrones como máximo caben en el subnivel d?', opciones:['2','6','10','14'], correcta:2, pista:'El subnivel d tiene 5 orbitales y cada orbital acepta máximo 2 electrones.' },
+
+            // Tabla periódica y ubicación (16-28)
+            { tema:'Tabla Periódica', pregunta:'¿Qué científico enunció la ley periódica moderna ordenando los elementos según su número atómico (Z)?', opciones:['Henry Moseley','Niels Bohr','Werner Heisenberg','John Dalton'], correcta:0, pista:'Realizó investigaciones con rayos X generados por diversos metales en 1913.' },
+            { tema:'Tabla Periódica', pregunta:'¿Cuántos elementos reconoce oficialmente la tabla periódica vigente aprobada por la IUPAC (dic. 2018)?', opciones:['92','108','112','118'], correcta:3, pista:'Es el último elemento del periodo 7, grupo 18 (Oganesón).' },
+            { tema:'Tabla Periódica', pregunta:'¿Qué indica el periodo en la tabla periódica?', opciones:['El número de protones','El número cuántico principal (n) o última capa ocupada','La electronegatividad','El número de neutrones'], correcta:1, pista:'Son las 7 filas horizontales de la tabla periódica.' },
+            { tema:'Tabla Periódica', pregunta:'¿Por qué los elementos de un mismo grupo tienen propiedades químicas muy similares?', opciones:['Tienen el mismo número de masa','Tienen igual número de electrones en su última capa','Tienen igual radio atómico','Están en la misma fila horizontal'], correcta:1, pista:'Por ejemplo, todos los elementos del grupo 1 terminan en ns¹.' },
+            { tema:'Tabla Periódica', pregunta:'¿Cuántos elementos contienen los periodos 2 y 3?', opciones:['2','8','18','32'], correcta:1, pista:'Suman los 2 electrones de s más los 6 de p.' },
+            { tema:'Tabla Periódica', pregunta:'¿Cuántos elementos contienen los periodos 4 y 5?', opciones:['8','18','24','32'], correcta:1, pista:'En estos periodos aparecen los 10 elementos del bloque d.' },
+            { tema:'Tabla Periódica', pregunta:'¿Cuántos elementos contienen los periodos 6 y 7?', opciones:['18','28','32','36'], correcta:2, pista:'Incluyen los 14 elementos del bloque f ubicados debajo de la tabla.' },
+            { tema:'Tabla Periódica', pregunta:'Un elemento cuya configuración termina en 4p⁴ pertenece a:', opciones:['Periodo 4, Grupo 16 (VIA - Anfígenos)','Periodo 4, Grupo 14 (IVA)','Periodo 3, Grupo 16','Periodo 6, Grupo 4'], correcta:0, pista:'Suma los electrones del nivel 4: 4s² y 4p⁴ → 2 + 4 = 6.' },
+            { tema:'Tabla Periódica', pregunta:'Un elemento del periodo 4 cuya configuración termina en p³ es:', opciones:['Azufre (S)','Arsénico (As)','Bromo (Br)','Fósforo (P)'], correcta:1, pista:'Su configuración es [Ar] 4s² 3d¹⁰ 4p³ → Z = 18 + 2 + 10 + 3 = 33.' },
+            { tema:'Tabla Periódica', pregunta:'¿A qué familia corresponden los elementos cuya configuración externa es ns² np⁵?', opciones:['Alcalinos','Anfígenos','Halógenos','Gases nobles'], correcta:2, pista:'Tienen 7 electrones de valencia (Grupo 17 o VIIA).' },
+            { tema:'Tabla Periódica', pregunta:'¿A qué bloque pertenecen los elementos de transición?', opciones:['Bloque s','Bloque p','Bloque d','Bloque f'], correcta:2, pista:'Están ubicados en el centro de la tabla (grupos 3 al 12).' },
+            { tema:'Tabla Periódica', pregunta:'¿Qué grupo de la tabla periódica actual presenta la mayor cantidad de elementos?', opciones:['Grupo 1 (IA)','Grupo 3 (IIIB)','Grupo 17 (VIIA)','Grupo 18 (VIIIA)'], correcta:1, pista:'Los elementos de transición interna (lantánidos y actínidos) pertenecen todos a este grupo.' },
+            { tema:'Tabla Periódica', pregunta:'Respecto a los carbonoideos (Grupo 14 o IVA), ¿cuántos electrones tienen en su último nivel?', opciones:['2','4','6','8'], correcta:1, pista:'Su configuración externa es ns² np².' },
+
+            // Carga nuclear efectiva (29-35)
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Qué fórmula define la carga nuclear efectiva (Zef)?', opciones:['Zef = Z + σ','Zef = Z − σ','Zef = A − Z','Zef = σ − Z'], correcta:1, pista:'Es la carga nuclear total menos el efecto pantalla producido por los electrones internos.' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Qué son las fuerzas de apantallamiento (σ) en un átomo?', opciones:['Atracción entre núcleo y electrones','Interferencia o repulsión de los electrones internos sobre los externos','Unión entre protones y neutrones','Fuerza magnética de los gases nobles'], correcta:1, pista:'Los electrones internos actúan como una barrera ante la atracción del núcleo.' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Cuál es la carga nuclear efectiva aproximada del bromo (₃₅Br), sabiendo que tiene 28 electrones internos?', opciones:['+5','+7','+10','+17'], correcta:1, pista:'Aplica Zef = 35 − 28.' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Cuál es la carga nuclear efectiva aproximada del arsénico (₃₃As), con 28 electrones internos?', opciones:['+3','+5','+7','+15'], correcta:1, pista:'Resta los 28 electrones internos al número atómico 33.' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Cuál es la carga nuclear efectiva aproximada del magnesio (₁₂Mg), con 10 electrones internos?', opciones:['+1','+2','+10','+12'], correcta:1, pista:'Zef = 12 − 10.' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'En un mismo periodo, al avanzar de izquierda a derecha, la carga nuclear efectiva (Zef):', opciones:['Disminuye','Aumenta','Permanece constante','Se vuelve cero'], correcta:1, pista:'Aumenta Z pero los electrones se agregan en la misma capa (el apantallamiento interno casi no cambia).' },
+            { tema:'Carga Nuclear Efectiva', pregunta:'¿Cuál es la carga nuclear efectiva aproximada del manganeso (₂₅Mn) si tiene 23 electrones internos?', opciones:['+1','+2','+5','+7'], correcta:1, pista:'Aplica Zef = Z − σ.' },
+
+            // Propiedades periódicas (36-52)
+            { tema:'Propiedades Periódicas', pregunta:'¿Cómo se define el radio atómico (RA)?', opciones:['Distancia entre dos electrones','Mitad de la distancia entre los centros de dos átomos en contacto (d/2)','El diámetro del núcleo','La longitud total de la molécula'], correcta:1, pista:'Como las nubes electrónicas no tienen borde definido, se usa la mitad de la longitud de enlace.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Cómo varía el radio atómico en un grupo al bajar de arriba hacia abajo?', opciones:['Disminuye','Aumenta porque se agregan nuevos niveles de energía','Permanece igual','Aumenta solo en no metales'], correcta:1, pista:'Compara ₃Li (2 niveles), ₁₁Na (3 niveles) y ₁₉K (4 niveles).' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Cómo varía el radio atómico en un periodo de izquierda a derecha?', opciones:['Aumenta','Disminuye porque aumenta Zef','Permanece constante','Varía al azar'], correcta:1, pista:'A mayor Zef, los electrones externos son atraídos con más fuerza hacia el núcleo.' },
+            { tema:'Propiedades Periódicas', pregunta:'Con respecto al radio iónico de un mismo elemento, el orden correcto de menor a mayor es:', opciones:['Anión < Neutro < Catión','Catión < Neutro < Anión','Neutro < Catión < Anión','Catión = Neutro = Anión'], correcta:1, pista:'El catión pierde e⁻ (se encoge); el anión gana e⁻ (aumenta repulsión y se agranda).' },
+            { tema:'Propiedades Periódicas', pregunta:'Para las especies isoelectrónicas ₈O²⁻, ₁₀Ne y ₁₁Na⁺, ¿cuál tiene el MAYOR radio?', opciones:['₈O²⁻','₁₀Ne','₁₁Na⁺','Todas tienen igual radio'], correcta:0, pista:'Todas tienen 10 electrones; la que tenga menos protones (menor Z) los atraerá con menos fuerza.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Por qué los iones ₂₀Ca²⁺ y ₁₆S²⁻ NO tienen el mismo radio iónico aunque tengan igual configuración electrónica?', opciones:['Porque tienen distinta masa','Porque Ca²⁺ tiene mayor Z (más protones) y atrae más fuerte a los electrones','Porque S²⁻ es un metal','Porque Ca²⁺ tiene más capas'], correcta:1, pista:'Recuerda comparar la carga nuclear (Z) cuando dos iones son isoelectrónicos.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Qué es la energía de ionización (EI)?', opciones:['Energía liberada al ganar un protón','Mínima energía requerida para quitar un electrón de un átomo o ion en estado gaseoso','Tendencia a atraer electrones compartidos','Tendencia a formar aniones'], correcta:1, pista:'Se representa como Mg(g) + energía → Mg⁺(g) + 1e⁻.' },
+            { tema:'Propiedades Periódicas', pregunta:'Respecto a las energías de ionización sucesivas de un átomo, se cumple:', opciones:['EI₁ > EI₂ > EI₃','EI₃ > EI₂ > EI₁','EI₁ = EI₂ = EI₃','EI₂ siempre es cero'], correcta:1, pista:'Cada vez es más difícil arrancar un electrón de un ion que ya tiene carga positiva.' },
+            { tema:'Propiedades Periódicas', pregunta:'Entre ₉F, ₈O y ₇N, ¿cuál presenta la MAYOR energía de ionización?', opciones:['₇N','₈O','₉F','Todos igual'], correcta:2, pista:'La energía de ionización aumenta de izquierda a derecha en un periodo.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Qué significa el carácter metálico (CM)?', opciones:['Tendencia a ganar electrones','Tendencia a perder electrones (oxidación)','Capacidad de formar óxidos ácidos','Ser gas noble'], correcta:1, pista:'Ejemplo: Na → Na⁺ + 1e⁻.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Qué significa el carácter no metálico (CNM)?', opciones:['Tendencia a ganar electrones (reducción)','Tendencia a perder electrones','Tener gran radio atómico','Ser buen conductor'], correcta:0, pista:'Ejemplo: Cl + 1e⁻ → Cl⁻.' },
+            { tema:'Propiedades Periódicas', pregunta:'Entre ₂₀Ca, ₃₂Ge y ₃₇Rb, ¿cuál tiene el MAYOR carácter metálico?', opciones:['₂₀Ca','₃₂Ge','₃₇Rb','Todos igual'], correcta:2, pista:'El carácter metálico aumenta hacia abajo y a la izquierda de la tabla periódica.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Qué es la electronegatividad (EN)?', opciones:['El tamaño del átomo','La capacidad de un átomo para atraer el par de electrones que comparte en un enlace','La energía para quitar un electrón','El número de protones'], correcta:1, pista:'No tiene unidades y es máxima en el flúor.' },
+            { tema:'Propiedades Periódicas', pregunta:'¿Cuál es el elemento más electronegativo de la tabla periódica?', opciones:['Oxígeno (O)','Cloro (Cl)','Flúor (F)','Nitrógeno (N)'], correcta:2, pista:'Está en el extremo superior derecho de los elementos representativos (no gases nobles), con EN = 4,0.' },
+            { tema:'Propiedades Periódicas', pregunta:'Entre ₁₄Si, ₁₆S y ₁₇Cl, ¿cuál tiene MAYOR capacidad para formar aniones?', opciones:['₁₄Si','₁₆S','₁₇Cl','Todos igual'], correcta:2, pista:'La capacidad de ganar electrones (CNM) aumenta hacia la derecha en un periodo.' },
+            { tema:'Propiedades Periódicas', pregunta:'Dados ₃₅X (Br), ₁₇Y (Cl) y ₂₈Z (Ni), ¿cuál presenta la MAYOR electronegatividad?', opciones:['X (₃₅Br)','Y (₁₇Cl)','Z (₂₈Ni)','Todos igual'], correcta:1, pista:'Es un halógeno ubicado en un periodo superior (más pequeño y más cerca del Flúor).' },
+            { tema:'Propiedades Periódicas', pregunta:'Dados ₃₇A (Grupo 1, Periodo 5) y ₃₅B (Grupo 17, Periodo 4), ¿qué afirmación es correcta?', opciones:['A tiene mayor energía de ionización que B','B tiene mayor electronegatividad que A','B tiene mayor radio atómico que A','A tiene mayor carácter no metálico que B'], correcta:1, pista:'B es un halógeno del periodo 4 y A es un metal alcalino del periodo 5.' }
+        ];
+
+        let preguntasActuales = [];
+        let quizIndex = 0;
+        let quizAciertos = 0;
+        let intentoActual = 0;
+
+        function cargarQuiz() {
+            const shuffled = [...preguntasBase];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            preguntasActuales = shuffled.slice(0, 10);
+            quizIndex = 0;
+            quizAciertos = 0;
+            mostrarPregunta();
+        }
+
+        function mostrarPregunta() {
+            intentoActual = 0;
+            const container = document.getElementById('quiz-container');
+            if (quizIndex >= preguntasActuales.length) {
+                const pct = Math.round(quizAciertos / preguntasActuales.length * 100);
+                container.innerHTML = `
+                    <div class="quiz-container" style="text-align:center;">
+                        <h3 style="color:var(--eq-gold);">¡Ronda de 10 preguntas completada!</h3>
+                        <p style="font-size:1.6rem; margin:1rem 0;">✅ Lograste ${quizAciertos} de ${preguntasActuales.length} al primer intento</p>
+                        <p>Precisión inicial: ${pct}%</p>
+                        <p style="margin-top:0.5rem;">${pct >= 80 ? '🎉 ¡Excelente dominio de la Clase 2!' : '💡 Revisa la pestaña Conceptos y vuelve a intentarlo con nuevas preguntas aleatorias.'}</p>
+                        <button class="calc-button" onclick="cargarQuiz()" style="margin-top:1.5rem;">🔄 Nueva ronda aleatoria</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const q = preguntasActuales[quizIndex];
+            const opcionesHtml = q.opciones.map((opt, idx) =>
+                `<button class="quiz-option" onclick="evaluarOpcion(${quizIndex}, ${idx}, this)">${opt}</button>`
+            ).join('');
+
+            container.innerHTML = `
+                <div class="quiz-container">
+                    <div class="quiz-progress">
+                        <span>Pregunta ${quizIndex + 1} de ${preguntasActuales.length}</span>
+                        <span>✅ Aciertos al 1° intento: ${quizAciertos}</span>
+                    </div>
+                    <div class="quiz-badge">Tema: ${q.tema}</div>
+                    <div class="quiz-question">${q.pregunta}</div>
+                    <div class="quiz-options">${opcionesHtml}</div>
+                    <div class="quiz-feedback" id="feedback-actual"></div>
+                    <div class="quiz-actions">
+                        <button class="quiz-secondary-btn" onclick="mostrarPista(${quizIndex})">💡 Necesito una pista</button>
+                        <button class="quiz-secondary-btn" id="btn-siguiente" onclick="siguientePregunta()" style="display:none; background:var(--eq-gold); color:var(--eq-dark); border-color:var(--eq-gold);">Siguiente pregunta →</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function mostrarPista(idx) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            fb.innerHTML = `<strong>💡 Orientación para buscar la respuesta:</strong> ${q.pista}`;
+            fb.style.background = '#fff3cd';
+            fb.style.borderLeft = '5px solid #ffc107';
+            fb.style.display = 'block';
+        }
+
+        function evaluarOpcion(idx, opcionSeleccionada, btn) {
+            const q = preguntasActuales[idx];
+            const fb = document.getElementById('feedback-actual');
+            const opts = btn.parentElement.querySelectorAll('.quiz-option');
+
+            if (opcionSeleccionada === q.correcta) {
+                btn.classList.add('selected-ok');
+                opts.forEach(o => o.disabled = true);
+                if (intentoActual === 0) quizAciertos++;
+                fb.innerHTML = `<strong>✅ ¡Muy bien! Has encontrado la respuesta correcta.</strong><br><span style="font-size:0.95rem;">Orientación: ${q.pista}</span>`;
+                fb.style.background = '#d4edda';
+                fb.style.borderLeft = '5px solid #28a745';
+                fb.style.display = 'block';
+                document.getElementById('btn-siguiente').style.display = 'inline-block';
+            } else {
+                intentoActual++;
+                btn.classList.add('selected-try');
+                btn.disabled = true;
+                fb.innerHTML = `<strong>🤔 Aún no es la opción adecuada. Intenta de nuevo.</strong><br><strong>Orientación:</strong> ${q.pista}`;
+                fb.style.background = '#ffe6e6';
+                fb.style.borderLeft = '5px solid #dc3545';
+                fb.style.display = 'block';
+            }
+        }
+
+        function siguientePregunta() {
+            quizIndex++;
+            mostrarPregunta();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            fcRenderCard();
+            cargarQuiz();
+            document.querySelectorAll('.img-container img, .molecule-img').forEach(img => {
+                img.style.cursor = 'pointer';
+                img.addEventListener('click', function() { window.open(this.src, '_blank'); });
+            });
+        });
+    </script>
+</body>
+</html>
